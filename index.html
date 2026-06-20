@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার রাগি পরি,আমাকে মাফ করে দেও প্লিজ!</title>
+    <style>
+        body {
+            background-color: #ffe6e6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #c62828;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        .buttons {
+            position: relative;
+            height: 150px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+        .hidden-message {
+            display: none;
+            font-size: 2em;
+            color: #d32f2f;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+        img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- এখানে আপনার পছন্দমতো কোনো কিউট ইমোজি বা জিআইএফের লিংক দিতে পারেন -->
+    <img src="https://giphy.com" alt="Cute Bear">
+
+    <h1>আমি খুব দুঃখিত! 😢</h1>
+    <p>আমার ভুল হয়ে গেছে, প্লিজ রাগ ভেঙে ফেলো। তুমি কি আমাকে ক্ষমা করে দিয়েছো?প্লিজ এইবারের জন্য মাফ করে দেও</p>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">হ্যাঁ, ক্ষমা করে দিলাম ❤️</button>
+        <button id="noBtn" onmouseover="moveButton()">না 😠</button>
+    </div>
+
+    <div id="successMessage" class="hidden-message">Yay! থ্যাংক ইউ সো মাচ! অনেক ভালোবাসি। 🥰</div>
+
+    <script>
+        function moveButton() {
+            var noBtn = document.getElementById('noBtn');
+            var x = Math.random() * (window.innerWidth - 200);
+            var y = Math.random() * (window.innerHeight - 200);
+            
+            // স্ক্রিনের বাইরে যাওয়া আটকানো
+            if(x < 50) x = 50;
+            if(y < 250) y = 250;
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('yesBtn').style.display = 'none';
+            document.getElementById('noBtn').style.display = 'none';
+            document.querySelector('h1').style.display = 'none';
+            document.querySelector('p').style.display = 'none';
+            document.querySelector('img').src = 'https://giphy.com';
+            
+            document.getElementById('successMessage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
